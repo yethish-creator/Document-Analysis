@@ -1,0 +1,138 @@
+{
+  "description": "Evaluation only: supplier invoice headers, item rows, GST breakdown and payable totals.",
+  "baseAnalyzerId": "prebuilt-document",
+  "models": {
+    "completion": "gpt-6-sol",
+    "embedding": "text-embedding-3-large"
+  },
+  "config": {
+    "enableOcr": true,
+    "returnDetails": true,
+    "enableLayout": true,
+    "estimateFieldSourceAndConfidence": true
+  },
+  "fieldSchema": {
+    "name": "FullProcurementInvoice",
+    "fields": {
+      "InvoiceId": {
+        "type": "string",
+        "method": "extract",
+        "description": "Seller's Invoice No or Invoice ID. Preserve prefixes, separators and leading zeroes. Exclude PO, GSTIN, supplier and goods receipt numbers.",
+        "examples": ["INV-2025-0042", "TAX/25-26/00981"]
+      },
+      "InvoiceDate": {
+        "type": "date",
+        "method": "extract",
+        "description": "Issue date labeled Invoice Date, not the purchase order, receipt or due date."
+      },
+      "DueDate": {
+        "type": "date",
+        "method": "extract",
+        "description": "Explicit payment due date only. Do not calculate a date from payment terms."
+      },
+      "PONumber": {
+        "type": "string",
+        "method": "extract",
+        "description": "Buyer purchase order identifier labeled PO Number, PO Reference or Purchase Order. Preserve punctuation; exclude goods receipt references."
+      },
+      "VendorName": {
+        "type": "string",
+        "method": "extract",
+        "description": "Legal name of the issuing vendor or supplier, including company suffix. Prefer the first vendor header above the supplier ID. Exclude Bill To, Ship To, signature, footer, addresses and tax identifiers."
+      },
+      "VendorAddress": {
+        "type": "string",
+        "method": "extract",
+        "description": "Full postal address of the issuing supplier including city, state and postal code. Exclude company name, GSTIN and supplier ID."
+      },
+      "CustomerName": {
+        "type": "string",
+        "method": "extract",
+        "description": "Buyer legal name from Bill To, Buyer Name or Customer, including company suffix. Not the vendor."
+      },
+      "CustomerAddress": {
+        "type": "string",
+        "method": "extract",
+        "description": "Buyer's complete billing address including postal code. Exclude company name, GSTIN and delivery instructions."
+      },
+      "SubtotalAmount": {
+        "type": "object",
+        "description": "Printed invoice subtotal before taxes.",
+        "properties": {
+          "Amount": {"type": "number", "method": "extract", "description": "Subtotal or taxable value before CGST and SGST, not a line amount."}
+        }
+      },
+      "TotalTaxAmount": {
+        "type": "object",
+        "description": "Explicit combined tax total, not the individual GST components.",
+        "properties": {
+          "Amount": {"type": "number", "method": "extract", "description": "Printed combined Total Tax amount. Leave absent if only separate tax components are printed. Do not calculate."}
+        }
+      },
+      "TaxDetails": {
+        "type": "array",
+        "description": "One row per distinct tax component in the invoice summary, including CGST and SGST. Exclude tax totals and duplicate summaries.",
+        "items": {
+          "type": "object",
+          "properties": {
+            "Description": {"type": "string", "method": "extract", "description": "Tax name only, excluding percentage.", "examples": ["CGST", "SGST", "IGST"]},
+            "Amount": {
+              "type": "object",
+              "properties": {
+                "Amount": {"type": "number", "method": "extract", "description": "Printed monetary amount for this tax, not its rate or taxable base."},
+                "CurrencyCode": {"type": "string", "method": "extract", "description": "Printed three-letter currency code for this tax amount."}
+              }
+            }
+          }
+        }
+      },
+      "TotalAmount": {
+        "type": "object",
+        "description": "Final tax-inclusive invoice total.",
+        "properties": {
+          "Amount": {"type": "number", "method": "extract", "description": "Final printed tax-inclusive invoice total (Total Amount or Total Payable), including CGST and SGST when applicable. Not a line amount, taxable subtotal, tax amount or prior balance. Never sum duplicate summaries."},
+          "CurrencyCode": {"type": "string", "method": "extract", "description": "Printed three-letter currency code for the final invoice total, such as INR."}
+        }
+      },
+      "AmountDue": {
+        "type": "object",
+        "description": "Outstanding payment requested after any credits or payments.",
+        "properties": {
+          "Amount": {"type": "number", "method": "extract", "description": "Explicit Amount Due, Balance Due or Total Payable. Do not infer from an unlabeled balance or copy the invoice total if no payable amount is stated."}
+        }
+      },
+      "LineItems": {
+        "type": "array",
+        "description": "One row per invoiced product or service in printed order. Exclude subtotal, tax summary, totals and notes. Continuation text belongs to the preceding item.",
+        "items": {
+          "type": "object",
+          "properties": {
+            "Description": {"type": "string", "method": "extract", "description": "Complete item description including specifications and continuation text in the same cell."},
+            "ProductCode": {"type": "string", "method": "extract", "description": "Explicit SKU or item code only. Exclude row number and product specifications."},
+            "Quantity": {"type": "number", "method": "extract", "description": "Numeric invoiced quantity excluding unit, row index and pack size."},
+            "QuantityUnit": {"type": "string", "method": "extract", "description": "Printed unit of measure of the quantity, for example boxes or pcs."},
+            "UnitPrice": {
+              "type": "object",
+              "properties": {
+                "Amount": {"type": "number", "method": "extract", "description": "Price per invoiced unit, not extended row total."},
+                "CurrencyCode": {"type": "string", "method": "extract", "description": "Three-letter price currency from this row or the unit price column heading."}
+              }
+            },
+            "TaxAmount": {
+              "type": "object",
+              "properties": {
+                "Amount": {"type": "number", "method": "extract", "description": "Explicit tax amount for this row only. Never allocate invoice summary tax to a row."}
+              }
+            },
+            "TotalAmount": {
+              "type": "object",
+              "properties": {
+                "Amount": {"type": "number", "method": "extract", "description": "Printed line amount for this item, not the invoice total. Do not calculate."}
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

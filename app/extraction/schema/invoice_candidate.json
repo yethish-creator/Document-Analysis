@@ -1,0 +1,40 @@
+{
+  "description": "Evaluation only: critical supplier invoice fields on procurement documents.",
+  "baseAnalyzerId": "prebuilt-document",
+  "models": {
+    "completion": "gpt-6-sol",
+    "embedding": "text-embedding-3-large"
+  },
+  "config": {
+    "enableOcr": true,
+    "returnDetails": true,
+    "enableLayout": true,
+    "estimateFieldSourceAndConfidence": true
+  },
+  "fieldSchema": {
+    "name": "ProcurementInvoice",
+    "fields": {
+      "InvoiceId": {
+        "type": "string",
+        "method": "extract",
+        "description": "Seller's Invoice No or Invoice ID. Preserve prefixes, separators and leading zeroes. Exclude PO, GSTIN, supplier and goods receipt numbers.",
+        "examples": ["INV-2025-0042", "TAX/25-26/00981"]
+      },
+      "VendorName": {
+        "type": "string",
+        "method": "extract",
+        "description": "Legal name of the issuing vendor or supplier, including company suffix. Exclude Bill To, Ship To, addresses and tax identifiers."
+      },
+      "CurrencyCode": {
+        "type": "string",
+        "method": "extract",
+        "description": "Printed three-letter currency code for the final invoice total, such as INR."
+      },
+      "GrandTotal": {
+        "type": "number",
+        "method": "extract",
+        "description": "Final printed tax-inclusive invoice total (Total Amount or Total Payable), including CGST and SGST when applicable. Not a line amount, taxable subtotal, tax amount or prior balance. Never sum duplicate summaries."
+      }
+    }
+  }
+}

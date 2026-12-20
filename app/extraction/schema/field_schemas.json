@@ -1,0 +1,77 @@
+{
+  "line_item_schemas": {
+    "standard_procurement_line_item": {
+      "description": ["Description"],
+      "product_code": ["ProductCode"],
+      "quantity": ["Quantity"],
+      "quantity_unit": ["QuantityUnit"],
+      "unit_price": ["UnitPrice", "Amount"],
+      "currency": ["UnitPrice", "CurrencyCode"],
+      "tax_amount": ["TaxAmount", "Amount"],
+      "total_amount": ["TotalAmount", "Amount"]
+    }
+  },
+  "invoice": {
+    "analyzer_id": "procurementInvoiceFull20261218",
+    "schema_reference": "app/extraction/schema/invoice_full_candidate.json",
+    "line_items_field": "LineItems",
+    "line_items_schema": "standard_procurement_line_item",
+    "fields": {
+      "invoice_id": ["InvoiceId"],
+      "invoice_date": ["InvoiceDate"],
+      "due_date": ["DueDate"],
+      "po_reference": ["PONumber"],
+      "vendor_name": ["VendorName"],
+      "vendor_address": ["VendorAddress"],
+      "customer_name": ["CustomerName"],
+      "customer_address": ["CustomerAddress"],
+      "currency": ["TotalAmount", "CurrencyCode"],
+      "subtotal": ["SubtotalAmount", "Amount"],
+      "total_tax": ["TotalTaxAmount", "Amount"],
+      "grand_total": ["TotalAmount", "Amount"],
+      "amount_due": ["AmountDue", "Amount"]
+    }
+  },
+  "purchase_order": {
+    "analyzer_id": "prebuilt-purchaseOrder",
+    "schema_reference": "https://github.com/Azure/content-understanding-toolkit/blob/main/prebuilt-schema/2025-11-01/procurement/purchaseOrder.md",
+    "line_items_field": "LineItems",
+    "line_items_schema": "standard_procurement_line_item",
+    "fields": {
+      "po_number": ["PONumber"],
+      "po_date": ["PODate"],
+      "payment_term": ["PaymentTerm"],
+      "vendor_name": ["VendorName"],
+      "vendor_address": ["VendorAddress"],
+      "customer_name": ["CustomerName"],
+      "customer_address": ["CustomerAddress"],
+      "currency": ["TotalAmount", "CurrencyCode"],
+      "subtotal": ["SubtotalAmount", "Amount"],
+      "total_tax": ["TotalTaxAmount", "Amount"],
+      "grand_total": ["TotalAmount", "Amount"]
+    }
+  },
+  "goods_receipt": {
+    "analyzer_id": "prebuilt-documentFields",
+    "schema_reference": "No prebuilt Content Understanding analyzer targets warehouse goods receipts (prebuilt-receipt is retail/dining sales receipts only); this schema is our own, matched via synonym search over whatever key-value pairs prebuilt-documentFields discovers.",
+    "header_field_synonyms": {
+      "gr_number": ["grnumber", "receiptnumber", "goodsreceiptnumber"],
+      "po_reference": ["ponumber", "poreference", "referencepo", "purchaseorder"],
+      "invoice_reference": ["supplierinvoice", "invoicereference", "invoicenumber"],
+      "supplier": ["supplier", "vendor", "suppliername", "vendorname"],
+      "received_date": ["receiveddate", "datereceived"]
+    },
+    "line_item_table": {
+      "row_marker_keywords": ["quantity", "qty"],
+      "numeric_columns": ["ordered_quantity", "received_quantity", "accepted_quantity", "rejected_quantity"],
+      "column_aliases": {
+        "description": ["Item Description", "Description", "Item"],
+        "ordered_quantity": ["Ordered Quantity", "Ordered Qty"],
+        "received_quantity": ["Received Quantity", "Received Qty", "Qty Received"],
+        "accepted_quantity": ["Accepted Quantity", "Accepted Qty", "Qty Accepted"],
+        "rejected_quantity": ["Rejected Quantity", "Rejected Qty"],
+        "unit": ["Unit"]
+      }
+    }
+  }
+}

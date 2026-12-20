@@ -1,0 +1,71 @@
+{
+  "invoice": {
+    "fields": [
+      "invoice_id",
+      "invoice_date",
+      "due_date",
+      "po_reference",
+      "vendor_name",
+      "vendor_address",
+      "customer_name",
+      "customer_address",
+      "currency",
+      "subtotal",
+      "total_tax",
+      "grand_total",
+      "amount_due"
+    ],
+    "line_item_fields": [
+      "description",
+      "product_code",
+      "quantity",
+      "quantity_unit",
+      "unit_price",
+      "currency",
+      "tax_amount",
+      "total_amount"
+    ]
+  },
+  "purchase_order": {
+    "fields": [
+      "po_number",
+      "po_date",
+      "payment_term",
+      "vendor_name",
+      "vendor_address",
+      "customer_name",
+      "customer_address",
+      "currency",
+      "subtotal",
+      "total_tax",
+      "grand_total"
+    ],
+    "line_item_fields": [
+      "description",
+      "product_code",
+      "quantity",
+      "quantity_unit",
+      "unit_price",
+      "currency",
+      "tax_amount",
+      "total_amount"
+    ]
+  },
+  "goods_receipt": {
+    "fields": [
+      "gr_number",
+      "po_reference",
+      "invoice_reference",
+      "supplier",
+      "received_date"
+    ],
+    "line_item_fields": [
+      "description",
+      "ordered_quantity",
+      "received_quantity",
+      "accepted_quantity",
+      "rejected_quantity",
+      "unit"
+    ]
+  }
+}

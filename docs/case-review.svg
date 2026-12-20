@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1160" viewBox="0 0 1280 1160" role="img" aria-labelledby="title desc">
+  <title id="title">Accounts payable | Case review pipeline</title>
+  <desc id="desc">A local case is routed by filename. Six business checks gate photo analysis. Extraction confidence, document results and the combined evidence from all photos determine the decision.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#48627c"/>
+    </marker>
+    <style>
+      text {font: 18px 'Segoe UI', Arial, sans-serif; fill:#19334b}
+      .title {font-size:32px;font-weight:700}
+      .heading {font-size:22px;font-weight:700}
+      .label {font-size:15px;font-weight:700;letter-spacing:1.2px;fill:#255e9a}
+      .green {fill:#08665c}
+      .note {font-size:16px;fill:#425d74}
+      .bold {font-weight:700}
+      .box {fill:white;stroke:#bccddd;stroke-width:1.5}
+      .flow {fill:none;stroke:#48627c;stroke-width:2.5;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect width="1280" height="1160" fill="#f3f7fb"/>
+  <text x="40" y="49" class="title">Accounts payable | From case folder to decision</text>
+  <rect x="40" y="76" width="1200" height="80" rx="12" fill="#173955"/>
+  <text x="64" y="108" class="heading" style="fill:white">01   Ingest one local case folder and route files by name</text>
+  <text x="64" y="136" style="fill:white">Invoice PDF or recognized invoice scan   +   Purchase order (PO) PDF   +   Goods receipt PDF   +   Delivery photos</text>
+  <path class="flow" d="M330 156V186"/>
+  <path class="flow" d="M950 156V186"/>
+  <rect class="box" x="40" y="188" width="580" height="146" rx="12"/>
+  <text x="64" y="218" class="label">02   AZURE CONTENT UNDERSTANDING</text>
+  <text x="64" y="250" class="heading">Extract and normalize the three documents</text>
+  <text x="64" y="279">Map headers, line items, units, amounts and confidence.</text>
+  <text x="64" y="310" class="bold">No invoice? Return needs_review immediately.</text>
+  <rect class="box" x="660" y="188" width="580" height="146" rx="12"/>
+  <text x="684" y="218" class="label green">PHOTO INPUT   /   HELD UNTIL DOCUMENTS PASS</text>
+  <text x="684" y="250" class="heading">Set aside standalone JPG, JPEG and PNG files</text>
+  <text x="684" y="279">Invoice scans are documents, not delivery evidence.</text>
+  <text x="684" y="310">No photo after the gate? Image evidence is unavailable.</text>
+  <path class="flow" d="M330 334V364"/>
+  <path class="flow" d="M950 334V364"/>
+  <rect class="box" x="40" y="366" width="580" height="466" rx="12"/>
+  <text x="64" y="398" class="label">03   DETERMINISTIC RECONCILIATION</text>
+  <text x="64" y="432" class="heading">Six business checks</text>
+  <text x="64" y="464">1-3   Compare headers, supplier and PO reference.</text>
+  <text x="64" y="495">4   Match products and compare invoice and PO prices.</text>
+  <text x="64" y="526">5   Invoiced = ordered = received, in compatible units.</text>
+  <rect x="58" y="544" width="544" height="161" rx="9" fill="#eaf3fe"/>
+  <text x="74" y="572" class="bold">6   Recompute invoice amounts</text>
+  <text x="74" y="600">Line base = quantity x unit price</text>
+  <text x="74" y="626">Stated line, if present = base or base + line tax</text>
+  <text x="74" y="652">Subtotal = sum of bases. Total = subtotal + tax.</text>
+  <text x="74" y="684" class="note">Price and amount tolerance: 0.01. Quantities must match exactly.</text>
+  <text x="64" y="743" class="label">SEPARATE CHECK   /   EXTRACTION CONFIDENCE</text>
+  <text x="64" y="774">Check field scores, OCR and supporting evidence.</text>
+  <text x="64" y="805" class="bold">Low confidence blocks approval, not photo analysis.</text>
+  <path class="flow" d="M620 416H658"/>
+  <rect x="660" y="366" width="580" height="100" rx="12" fill="#d8f2ec" stroke="#83bfb3"/>
+  <text x="684" y="396" class="heading green">04   Did all six business checks pass?</text>
+  <text x="684" y="425">Yes + photos: send each photo with expected products,</text>
+  <text x="684" y="449">quantities and supplier. Otherwise, do not call vision.</text>
+  <path class="flow" d="M950 466V497"/>
+  <rect class="box" x="660" y="499" width="580" height="333" rx="12"/>
+  <text x="684" y="528" class="label green">05   AZURE AI FOUNDRY VISION   /   11 QUESTIONS</text>
+  <text x="684" y="559" class="bold">Required</text>
+  <text x="684" y="586">1   Is the view clear enough?     2   Any visible damage?</text>
+  <text x="684" y="619" class="bold">On failure</text>
+  <text x="684" y="646">3   Are the goods correct?</text>
+  <text x="955" y="646">4   Rough quantity plausible?</text>
+  <text x="684" y="673">5   Supplier brand matches?</text>
+  <text x="955" y="673">6   Could the load fit?</text>
+  <text x="684" y="700">7   Is packaging secure?</text>
+  <text x="955" y="700">8   Any signs of moisture?</text>
+  <text x="684" y="727">9   Any signs of tampering?</text>
+  <text x="684" y="760" class="bold">Informational</text>
+  <text x="684" y="787">10   Are labels readable?</text>
+  <text x="955" y="787">11   Which courier is shown?</text>
+  <text x="684" y="815" class="note">Validate answers and combine evidence across all photos.</text>
+  <path class="flow" d="M330 832V864"/>
+  <path class="flow" d="M950 832V864"/>
+  <path class="flow" d="M1240 416H1260V899H1242"/>
+  <text transform="translate(1253 754) rotate(-90)" class="note">Skipped or unavailable</text>
+  <rect x="40" y="866" width="1200" height="68" rx="12" fill="#173955"/>
+  <text x="64" y="908" class="heading" style="fill:white">06   Decision engine</text>
+  <text x="315" y="908" style="fill:white">6 business results + 1 confidence result + 1 image result. Check rejection first.</text>
+  <path class="flow" d="M232 934V964"/>
+  <path class="flow" d="M640 934V964"/>
+  <path class="flow" d="M1048 934V964"/>
+  <rect x="40" y="966" width="384" height="115" rx="12" fill="#fce5e4"/>
+  <text x="62" y="999" class="heading" style="fill:#952f35">reject</text>
+  <text x="62" y="1030">A business check failed or the verified</text>
+  <text x="62" y="1056">package capacity check failed.</text>
+  <rect x="448" y="966" width="384" height="115" rx="12" fill="#fff0cd"/>
+  <text x="470" y="999" class="heading" style="fill:#84530b">needs_review</text>
+  <text x="470" y="1030">Any other non-passing result, such as</text>
+  <text x="470" y="1056">missing photos or visible damage.</text>
+  <rect x="856" y="966" width="384" height="115" rx="12" fill="#d8f2ec"/>
+  <text x="878" y="999" class="heading green">ready_for_approval</text>
+  <text x="878" y="1030">All eight case checks passed.</text>
+  <text x="878" y="1056">This is not automatic payment.</text>
+  <text x="40" y="1128" class="bold">Case JSON</text>
+  <text x="163" y="1128">Case ID, extracted documents, checks, evidence, decision and review reasons</text>
+</svg>
